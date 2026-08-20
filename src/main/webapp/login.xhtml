@@ -1,0 +1,50 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/template.xhtml">
+
+    <ui:define name="title">
+        Đăng nhập
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h2>Đăng nhập</h2>
+
+        <h:form>
+
+            <h:messages globalOnly="true"
+                        style="color:red" />
+
+            <h:panelGrid columns="2"
+                         cellpadding="6">
+
+                <h:outputLabel for="username"
+                               value="Tên đăng nhập:" />
+
+                <h:inputText id="username"
+                             value="#{loginBean.username}"
+                             required="true"
+                             requiredMessage="Vui lòng nhập tên đăng nhập" />
+
+                <h:outputLabel for="password"
+                               value="Mật khẩu:" />
+
+                <h:inputSecret id="password"
+                               value="#{loginBean.password}"
+                               required="true"
+                               requiredMessage="Vui lòng nhập mật khẩu" />
+
+            </h:panelGrid>
+
+            <br/>
+
+            <h:commandButton value="Đăng nhập"
+                             action="#{loginBean.login}" />
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

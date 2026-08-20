@@ -1,0 +1,117 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:h="jakarta.faces.html"
+        xmlns:f="jakarta.faces.core"
+        xmlns:ui="jakarta.faces.facelets"
+        template="/template.xhtml">
+
+    <ui:define name="title">
+        #{sinhVienBean.editing ? 'Sửa sinh viên' : 'Thêm sinh viên'}
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h2>
+            #{sinhVienBean.editing
+                ? 'Sửa sinh viên'
+                : 'Thêm sinh viên'}
+        </h2>
+
+        <h:form>
+
+            <h:panelGrid columns="3"
+                         cellpadding="6">
+
+                <!-- ID -->
+                <h:outputLabel for="id"
+                               value="ID:" />
+
+                <h:inputText id="id"
+                             value="#{sinhVienBean.sinhVien.id}"
+                             readonly="true" />
+
+                <h:message for="id" />
+
+
+                <!-- Mã sinh viên -->
+                <h:outputLabel for="maSinhVien"
+                               value="Mã sinh viên:" />
+
+                <h:inputText id="maSinhVien"
+                             value="#{sinhVienBean.sinhVien.maSinhVien}"
+                             required="true"
+                             requiredMessage="Mã sinh viên không được để trống" />
+
+                <h:message for="maSinhVien"
+                           style="color:red" />
+
+
+                <!-- Họ tên -->
+                <h:outputLabel for="hoTen"
+                               value="Họ tên:" />
+
+                <h:inputText id="hoTen"
+                             value="#{sinhVienBean.sinhVien.hoTen}"
+                             required="true"
+                             requiredMessage="Họ tên không được để trống" />
+
+                <h:message for="hoTen"
+                           style="color:red" />
+
+
+                <!-- Email -->
+                <h:outputLabel for="email"
+                               value="Email:" />
+
+                <h:inputText id="email"
+                             value="#{sinhVienBean.sinhVien.email}"
+                             required="true"
+                             requiredMessage="Email không được để trống" />
+
+                <h:message for="email"
+                           style="color:red" />
+
+
+                <!-- Lớp -->
+                <h:outputLabel for="lop"
+                               value="Lớp:" />
+
+                <h:selectOneMenu id="lop"
+                                 value="#{sinhVienBean.sinhVien.lop}"
+                                 required="true"
+                                 requiredMessage="Vui lòng chọn lớp">
+
+                    <f:selectItem
+                            itemLabel="-- Chọn lớp --"
+                            itemValue=""
+                            noSelectionOption="true" />
+
+                    <f:selectItems
+                            value="#{sinhVienBean.dsLop}" />
+
+                </h:selectOneMenu>
+
+                <h:message for="lop"
+                           style="color:red" />
+
+            </h:panelGrid>
+
+            <br/>
+
+            <h:commandButton value="Cập nhật"
+                             action="#{sinhVienBean.update}"
+                             rendered="#{sinhVienBean.editing}" />
+
+            <h:commandButton value="Thêm"
+                             action="#{sinhVienBean.save}"
+                             rendered="#{not sinhVienBean.editing}" />
+
+            <h:commandButton value="Hủy"
+                             action="#{sinhVienBean.cancelEdit}"
+                             immediate="true" />
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

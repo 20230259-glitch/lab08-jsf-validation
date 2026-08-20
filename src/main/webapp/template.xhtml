@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+
+    <title>
+        <ui:insert name="title">
+            Hệ thống quản lý
+        </ui:insert>
+    </title>
+
+</h:head>
+
+<h:body>
+
+    <!-- HEADER -->
+    <ui:include src="/fragments/header.xhtml" />
+
+    <!-- MENU -->
+    <ui:include src="/fragments/menu.xhtml" />
+
+    <!-- CONTENT -->
+    <div style="padding:20px;">
+
+        <ui:insert name="content">
+            Nội dung mặc định
+        </ui:insert>
+
+    </div>
+
+    <!-- FOOTER -->
+    <ui:include src="/fragments/footer.xhtml" />
+
+</h:body>
+
+</html>

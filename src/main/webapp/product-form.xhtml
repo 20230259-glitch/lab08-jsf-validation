@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Thêm sản phẩm</title>
+</h:head>
+
+<h:body>
+
+    <h2>Thêm sản phẩm</h2>
+
+    <!-- Message thành công / lỗi -->
+    <h:messages
+            globalOnly="true"
+            style="color:green" />
+
+    <h:form>
+
+        <h:panelGrid columns="3" cellpadding="6">
+
+            <!-- Mã sản phẩm -->
+            <h:outputLabel for="ma" value="Mã sản phẩm:" />
+
+            <h:inputText id="ma"
+                         value="#{productBean.product.ma}" />
+
+            <h:message for="ma"
+                       style="color:red" />
+
+
+            <!-- Tên sản phẩm -->
+            <h:outputLabel for="ten" value="Tên sản phẩm:" />
+
+            <h:inputText id="ten"
+                         value="#{productBean.product.ten}"
+                         required="true"
+                         requiredMessage="Tên sản phẩm không được để trống" />
+
+            <h:message for="ten"
+                       style="color:red" />
+
+
+            <!-- Giá -->
+            <h:outputLabel for="gia" value="Giá:" />
+
+            <h:inputText id="gia"
+                         value="#{productBean.product.gia}"
+                         required="true"
+                         requiredMessage="Giá không được để trống">
+
+                <f:validateDoubleRange minimum="0.01" />
+
+            </h:inputText>
+
+            <h:message for="gia"
+                       style="color:red" />
+
+
+            <!-- Số lượng -->
+            <h:outputLabel for="soLuong" value="Số lượng:" />
+
+            <h:inputText id="soLuong"
+                         value="#{productBean.product.soLuong}"
+                         required="true"
+                         requiredMessage="Số lượng không được để trống">
+
+                <f:validateLongRange minimum="0" />
+
+            </h:inputText>
+
+            <h:message for="soLuong"
+                       style="color:red" />
+
+        </h:panelGrid>
+
+        <br/>
+
+        <h:commandButton value="Lưu"
+                         action="#{productBean.save}" />
+
+        <h:commandButton value="Nhập lại"
+                         type="reset" />
+
+    </h:form>
+
+</h:body>
+</html>

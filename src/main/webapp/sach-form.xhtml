@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Thêm sách</title>
+</h:head>
+
+<h:body>
+
+    <h2>Thêm sách</h2>
+
+    <h:form>
+
+        <h:panelGrid columns="3" cellpadding="5">
+
+            <!-- Mã sách -->
+            <h:outputLabel for="maSach" value="Mã sách:" />
+
+            <h:inputText id="maSach"
+                         value="#{sachBean.sach.maSach}" />
+
+            <h:message for="maSach" style="color:red" />
+
+
+            <!-- Tên sách -->
+            <h:outputLabel for="tenSach" value="Tên sách:" />
+
+            <h:inputText id="tenSach"
+                         value="#{sachBean.sach.tenSach}"
+                         required="true"
+                         requiredMessage="Tên sách không được để trống" />
+
+            <h:message for="tenSach" style="color:red" />
+
+
+            <!-- Tác giả -->
+            <h:outputLabel for="tacGia" value="Tác giả:" />
+
+            <h:inputText id="tacGia"
+                         value="#{sachBean.sach.tacGia}"
+                         required="true"
+                         requiredMessage="Tác giả không được để trống" />
+
+            <h:message for="tacGia" style="color:red" />
+
+
+            <!-- Năm xuất bản -->
+            <h:outputLabel for="namXuatBan" value="Năm xuất bản:" />
+
+            <h:inputText id="namXuatBan"
+                         value="#{sachBean.sach.namXuatBan}"
+                         required="true"
+                         requiredMessage="Năm xuất bản không được để trống">
+
+                <f:validateLongRange minimum="1000"
+                                     maximum="2026" />
+
+            </h:inputText>
+
+            <h:message for="namXuatBan" style="color:red" />
+
+        </h:panelGrid>
+
+        <br/>
+
+        <h:commandButton value="Lưu"
+                         action="#{sachBean.save}" />
+
+        <h:commandButton value="Nhập lại"
+                         type="reset" />
+
+    </h:form>
+
+</h:body>
+</html>
